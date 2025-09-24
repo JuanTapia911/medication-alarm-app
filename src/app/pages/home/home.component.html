@@ -1,0 +1,12 @@
+<h2>Mis Alarmas</h2>
+<div *ngIf="alarms.length; else emptyState">
+  <app-alarm-card
+    *ngFor="let alarm of alarms"
+    [alarm]="alarm"
+    (edit)="onEdit($event)"
+    (delete)="onDelete($event)">
+  </app-alarm-card>
+</div>
+<ng-template #emptyState>
+  <p>No tienes alarmas configuradas. Pulsa en "Nueva alarma" para crear una.</p>
+</ng-template>

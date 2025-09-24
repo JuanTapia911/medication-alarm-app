@@ -1,0 +1,41 @@
+.alarm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .half-width {
+    width: calc(50% - 0.5rem);
+  }
+  .flex-row.gap {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.photo-section .preview {
+  max-width: 150px;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}

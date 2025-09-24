@@ -1,0 +1,40 @@
+/*
+  Estilos globales para la aplicación.
+  Se definen variables CSS para colores y tipografías, de acuerdo con el esquema proporcionado en los mockups de la alarma de medicamentos.
+*/
+
+:root {
+  --primary-color: #1976d2; /* tono azul material */
+  --accent-color: #e53935;  /* tono rojo para acciones de advertencia */
+  --background-color: #fafafa;
+  --text-color: #333333;
+  --font-family: 'Roboto', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Utilidades de flex y grid para layouts responsivos */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}

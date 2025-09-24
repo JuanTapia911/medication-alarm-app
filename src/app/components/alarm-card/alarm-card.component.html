@@ -1,0 +1,15 @@
+<mat-card class="alarm-card">
+  <mat-card-content>
+    <h3>{{ alarm.name }}</h3>
+    <p>
+      <strong>Hora:</strong> {{ alarm.time }}<br />
+      <strong>Días:</strong> {{ alarm.days }}<br />
+      <strong>Dosis:</strong> {{ alarm.dose }}<br />
+      <strong>Presentación:</strong> {{ alarm.presentation }}<br />
+    </p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button mat-button (click)="onEdit()">Editar</button>
+    <button mat-button color="warn" (click)="onDelete()">Eliminar</button>
+  </mat-card-actions>
+</mat-card>
