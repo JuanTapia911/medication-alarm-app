@@ -1,12 +1,80 @@
-<h2>Mis Alarmas</h2>
-<div *ngIf="alarms.length; else emptyState">
-  <app-alarm-card
-    *ngFor="let alarm of alarms"
-    [alarm]="alarm"
-    (edit)="onEdit($event)"
-    (delete)="onDelete($event)">
-  </app-alarm-card>
+<div class="container-fluid">
+  <!-- Barra de búsqueda -->
+  <div class="row mb-4">
+    <div class="col-12 col-md-6 offset-md-3">
+      <div class="search-container">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input 
+          type="text" 
+          class="form-control search-input" 
+          placeholder="Buscar alarma"
+          [(ngModel)]="searchTerm"
+          (input)="filterAlarms()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Título y botón Nueva Alarma -->
+  <div class="row align-items-center mb-3">
+    <div class="col-12 col-md-8 offset-md-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <h3 class="medication-title mb-0">Lista de alarmas</h3>
+        <button 
+          class="btn new-alarm-btn"
+          routerLink="/alarmas/nueva">
+          <mat-icon>add</mat-icon>
+          Nueva Alarma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de medicamentos -->
+  <div class="row">
+    <div class="col-12 col-md-8 offset-md-2">
+      <div class="medications-list" *ngIf="filteredAlarms.length; else emptyState">
+        <div class="medication-item" *ngFor="let alarm of filteredAlarms">
+          <div class="d-flex align-items-center">
+            <!-- Imagen -->
+            <div class="medication-image-container">
+              <img [src]="getMedicationImage(alarm.name)" 
+                   [alt]="alarm.name" 
+                   class="medication-image">
+            </div>
+            
+            <!-- Información del medicamento -->
+            <div class="medication-info flex-grow-1">
+              <div class="medication-name">{{ alarm.name }}</div>
+              <div class="medication-dosage">{{ getMedicationDosage(alarm) }}</div>
+            </div>
+            
+            <!-- Controles -->
+            <div class="medication-controls d-flex align-items-center gap-2">
+              <button class="btn btn-sm btn-outline-secondary" (click)="onEdit(alarm)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              
+              <mat-slide-toggle 
+                [checked]="isAlarmActive(alarm)"
+                (change)="toggleAlarm(alarm)"
+                color="primary">
+              </mat-slide-toggle>
+              
+              <button class="btn btn-sm btn-outline-danger" (click)="onDelete(alarm)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="row">
+      <div class="col-12 text-center">
+        <p>No se encontraron alarmas. Pulsa en "Nueva Alarma" para crear una.</p>
+      </div>
+    </div>
+  </ng-template>
 </div>
-<ng-template #emptyState>
-  <p>No tienes alarmas configuradas. Pulsa en "Nueva alarma" para crear una.</p>
-</ng-template>

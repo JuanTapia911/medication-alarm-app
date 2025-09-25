@@ -1,4 +1,252 @@
-h2 {
-  margin-top: 0;
-  margin-bottom: 1rem;
+/* Contenedor principal */
+.container-fluid {
+  padding: 20px;
+  width: 100%;
+  max-width: none;
+}
+
+/* Asegurar que las filas y columnas funcionen correctamente */
+.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.row > [class*="col-"] {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+
+
+/* Barra de búsqueda */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  z-index: 10;
+  color: #666;
+  font-size: 20px;
+}
+
+.search-input {
+  padding-left: 45px !important;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  height: 45px;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  border-color: #005DAA;
+  box-shadow: 0 0 0 0.2rem rgba(0, 93, 170, 0.25);
+}
+
+/* Título y botón Nueva Alarma */
+.medication-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.new-alarm-btn {
+  background-color: #005DAA !important;
+  border-color: #005DAA !important;
+  color: white !important;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.new-alarm-btn:hover {
+  background-color: #004a8a !important;
+  border-color: #004a8a !important;
+}
+
+.new-alarm-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Lista de medicamentos */
+.medications-list {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.medication-item {
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.medication-item:last-child {
+  border-bottom: none;
+}
+
+.medication-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Contenedor de imagen */
+.medication-image-container {
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+/* Información del medicamento */
+.medication-info {
+  margin-right: 15px;
+}
+
+/* Controles del medicamento */
+.medication-controls {
+  flex-shrink: 0;
+}
+
+.medication-item:last-child {
+  border-bottom: none;
+}
+
+.medication-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Imagen del medicamento */
+.medication-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f0f0f0;
+  border: 2px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+/* Información del medicamento */
+.medication-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.medication-dosage {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Controles individuales en sus columnas */
+
+.control-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  color: #666;
+}
+
+.edit-btn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.delete-btn {
+  color: #dc3545;
+}
+
+.delete-btn:hover {
+  background-color: #ffe6e6;
+  color: #dc3545;
+}
+
+.control-btn mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Toggle switch más compacto */
+::ng-deep mat-slide-toggle {
+  transform: scale(0.8);
+  margin: 0;
+}
+
+::ng-deep mat-slide-toggle .mat-slide-toggle-bar {
+  height: 18px;
+  width: 32px;
+}
+
+/* Toggle switch personalizado */
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+  background-color: #005DAA;
+}
+
+::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
+  background-color: rgba(0, 93, 170, 0.5);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .medication-item .row {
+    align-items: center;
+  }
+  
+  .medication-image {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .medication-name {
+    font-size: 14px;
+  }
+  
+  .medication-dosage {
+    font-size: 12px;
+  }
+  
+  .control-btn mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
 }

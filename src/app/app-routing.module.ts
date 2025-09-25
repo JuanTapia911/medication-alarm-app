@@ -10,6 +10,10 @@ const routes: Routes = [
     path: 'alarmas',
     children: [
       {
+        path: '',
+        loadChildren: () => import('./pages/home/home.module').then(m => m.HomeModule)
+      },
+      {
         path: 'nueva',
         loadChildren: () => import('./pages/alarm-form/alarm-form.module').then(m => m.AlarmFormModule)
       },

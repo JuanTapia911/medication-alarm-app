@@ -1,7 +1,6 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "defaultProject": "medication-alarm-app",
   "projects": {
     "medication-alarm-app": {
       "projectType": "application",
@@ -15,7 +14,7 @@
             "outputPath": "dist/medication-alarm-app",
             "index": "src/index.html",
             "main": "src/main.ts",
-            "polyfills": [],
+            "polyfills":["zone.js"],
             "tsConfig": "tsconfig.json",
             "assets": [
               "src/assets"
