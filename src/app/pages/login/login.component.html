@@ -1,18 +1,61 @@
-<h2>Iniciar sesión</h2>
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Correo electrónico</mat-label>
-    <input matInput formControlName="email" required />
-  </mat-form-field>
-  <mat-form-field appearance="outline" class="full-width">
-    <mat-label>Contraseña</mat-label>
-    <input matInput type="password" formControlName="password" required />
-  </mat-form-field>
-  <div class="actions">
-    <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid">Entrar</button>
-    <button mat-button routerLink="/registro">Registrarse</button>
+<div class="login-container">
+  <div class="login-form">
+    <h1 class="login-title">LOGIN</h1>
+    
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Campo Username -->
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input 
+          type="text" 
+          class="form-input" 
+          placeholder="Digite Username"
+          formControlName="email" 
+          (click)="onUsernameFocus()"
+          required>
+      </div>
+
+      <!-- Campo Password -->
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input 
+          type="password" 
+          class="form-input" 
+          placeholder="Digite Password"
+          formControlName="password" 
+          (click)="onPasswordFocus()"
+          required>
+      </div>
+
+      <!-- Botón Iniciar -->
+      <button type="submit" class="btn-iniciar" [disabled]="form.invalid">
+        <mat-icon>play_circle</mat-icon>
+        Iniciar
+      </button>
+
+      <!-- Link olvidé contraseña -->
+      <div class="forgot-password">
+        <a routerLink="/forgot-password">Olvidé mi contraseña</a>
+      </div>
+
+      <!-- Botón Registrarme -->
+      <button type="button" class="btn-registrar" routerLink="/register">
+        <mat-icon>person_add</mat-icon>
+        Registrarme
+      </button>
+
+      <!-- Botones de redes sociales -->
+      <div class="social-buttons">
+        <button type="button" class="btn-google">
+          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="social-icon">
+          Sign in with Google
+        </button>
+        
+        <button type="button" class="btn-facebook">
+          <mat-icon>facebook</mat-icon>
+          Continue with Facebook
+        </button>
+      </div>
+    </form>
   </div>
-  <div class="links">
-    <a routerLink="/recuperar">¿Olvidaste tu contraseña?</a>
-  </div>
-</form>
+</div>

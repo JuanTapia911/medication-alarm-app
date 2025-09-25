@@ -17,9 +17,25 @@ export class LoginComponent {
     private authService: AuthService
   ) {
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required]],
       password: ['', Validators.required],
     });
+  }
+
+  // Función para llenar automáticamente el username al hacer click
+  onUsernameFocus(): void {
+    console.log('Username clicked!');
+    // Siempre llenar el campo con "usuario"
+    this.form.get('email')?.setValue('usuario');
+    console.log('Email set to: usuario');
+  }
+
+  // Función para llenar automáticamente la contraseña al hacer click
+  onPasswordFocus(): void {
+    console.log('Password clicked!');
+    // Siempre llenar el campo con "miClave123"
+    this.form.get('password')?.setValue('miClave123');
+    console.log('Password set to: miClave123');
   }
 
   onSubmit(): void {
@@ -31,7 +47,7 @@ export class LoginComponent {
     const mockToken = 'mock-jwt-token-' + Date.now();
     this.authService.login(mockToken);
     
-    // Redirigir a home después del login
-    this.router.navigate(['/']);
+    // Redirigir a /alarmas después del login
+    this.router.navigate(['/alarmas']);
   }
 }
