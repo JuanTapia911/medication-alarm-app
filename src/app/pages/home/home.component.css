@@ -266,6 +266,8 @@
   font-size: 16px;
 }
 
+
+
 /* Responsive */
 @media (max-width: 768px) {
   .medication-item .row {
