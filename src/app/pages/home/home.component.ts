@@ -76,14 +76,14 @@ export class HomeComponent implements OnInit {
   }
 
   getMedicationImage(name: string): string {
-    // Usar placeholder hasta que subas las imágenes reales
+    // Mapeo de nombres a archivos de imagen
     const imageMap: { [key: string]: string } = {
-      'Acetaminofen': 'https://via.placeholder.com/60x60/e0e0e0/666666?text=ACE',
-      'Aspirina': 'https://via.placeholder.com/60x60/e0e0e0/666666?text=ASP',
-      'Loratadina': 'https://via.placeholder.com/60x60/e0e0e0/666666?text=LOR'
+      'Acetaminofen': 'assets/images/acetaminofen.jpg',
+      'Aspirina': 'assets/images/aspirina.jpg',
+      'Loratadina': 'assets/images/loratadina.jpg'
     };
     
-    return imageMap[name] || 'https://via.placeholder.com/60x60/e0e0e0/666666?text=MED';
+    return imageMap[name] || 'assets/images/medicamento-default.jpg';
   }
 
   getMedicationDosage(alarm: Alarm): string {
@@ -109,5 +109,11 @@ export class HomeComponent implements OnInit {
       this.alarms = this.alarms.filter(a => a.id !== alarm.id);
       this.filterAlarms();
     }
+  }
+
+  onImageError(event: any): void {
+    // Si la imagen no se puede cargar, usar una imagen por defecto
+    event.target.src = 'https://via.placeholder.com/60x40/e0e0e0/666666?text=MED';
+    console.log('Error cargando imagen:', event.target.src);
   }
 }

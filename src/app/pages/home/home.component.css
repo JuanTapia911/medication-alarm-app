@@ -27,14 +27,35 @@
 
 .search-icon {
   position: absolute;
+  right: 15px;
+  z-index: 10;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.search-icon:hover {
+  opacity: 1;
+}
+
+.menu-icon {
+  position: absolute;
   left: 15px;
   z-index: 10;
-  color: #666;
-  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.menu-icon:hover {
+  opacity: 1;
 }
 
 .search-input {
   padding-left: 45px !important;
+  padding-right: 45px !important;
   border-radius: 25px;
   border: 1px solid #ddd;
   height: 45px;
@@ -79,6 +100,23 @@
   height: 16px;
 }
 
+.alarm-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+
+.icon-btn {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.icon-btn:hover {
+  opacity: 1;
+}
+
 /* Lista de medicamentos */
 .medications-list {
   background: white;
@@ -101,20 +139,23 @@
   background-color: #f8f9fa;
 }
 
-/* Contenedor de imagen */
-.medication-image-container {
-  margin-right: 15px;
-  flex-shrink: 0;
+.medication-item .row {
+  margin: 0;
+  align-items: center;
+  min-height: 70px;
 }
 
-/* Información del medicamento */
-.medication-info {
-  margin-right: 15px;
+/* Columnas de medicamentos - solo alineación básica */
+.medication-item [class*="col-"] {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
 }
 
-/* Controles del medicamento */
-.medication-controls {
-  flex-shrink: 0;
+/* Asegurar que el contenido de texto sea visible */
+.medication-item .col-3 .medication-name {
+  width: 100%;
+  text-align: left;
 }
 
 .medication-item:last-child {
@@ -127,9 +168,9 @@
 
 /* Imagen del medicamento */
 .medication-image {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
+  width: 60px;
+  height: 40px;
+  border-radius: 8px;
   object-fit: cover;
   background-color: #f0f0f0;
   border: 2px solid #e0e0e0;
@@ -143,8 +184,8 @@
   color: #333;
   margin: 0;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .medication-dosage {

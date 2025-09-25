@@ -1,74 +1,106 @@
-<div class="container-fluid">
-  <!-- Barra de búsqueda -->
-  <div class="row mb-4">
-    <div class="col-12 col-md-6 offset-md-3">
+
+  <div class="row">
+    <div class="col-3">
+    </div>
+    <div class="col-8">
       <div class="search-container">
-        <mat-icon class="search-icon">search</mat-icon>
+        <img src="assets/images/menu.svg" alt="menu" class="menu-icon">
         <input 
           type="text" 
           class="form-control search-input" 
           placeholder="Buscar alarma"
           [(ngModel)]="searchTerm"
           (input)="filterAlarms()">
+        <img src="assets/images/lupa.svg" alt="Buscar" class="search-icon">
       </div>
     </div>
+    <div class="col-1">
+      <!-- Espacio vacío a la derecha -->
+    </div>
+  <div class="row">
+      <div class="row">
+        <div class="col-3">
+          <h3 class="medication-title mb-0">Lista de alarmas</h3>
+        </div>
+        <div class="col-6"></div>
+        <div class="col-3">
+          <button class="btn new-alarm-btn" routerLink="/alarmas/nueva">
+            <img src="assets/images/alarm1.svg" alt="alarm" class="alarm-icon">
+            Nueva Alarma
+          </button>
+        </div>
+      </div>
   </div>
-
   <!-- Título y botón Nueva Alarma -->
   <div class="row align-items-center mb-3">
-    <div class="col-12 col-md-8 offset-md-2">
-      <div class="d-flex justify-content-between align-items-center">
-        <h3 class="medication-title mb-0">Lista de alarmas</h3>
-        <button 
-          class="btn new-alarm-btn"
-          routerLink="/alarmas/nueva">
-          <mat-icon>add</mat-icon>
-          Nueva Alarma
-        </button>
-      </div>
-    </div>
+
+        <div class="row">
+          <div class="col-3">
+            <h3 class="medication-title mb-0">Lista de alarmas</h3>
+          </div>
+          <div class="col-6"></div>
+          <div class="col-3">
+            <button 
+              class="btn new-alarm-btn"
+              routerLink="/alarmas/nueva">
+              <img src="assets/images/alarm1.svg" alt="alarm" class="alarm-icon">
+              Nueva Alarma
+            </button>
+          </div>
+        </div>
   </div>
 
   <!-- Lista de medicamentos -->
-  <div class="row">
-    <div class="col-12 col-md-8 offset-md-2">
-      <div class="medications-list" *ngIf="filteredAlarms.length; else emptyState">
-        <div class="medication-item" *ngFor="let alarm of filteredAlarms">
-          <div class="d-flex align-items-center">
-            <!-- Imagen -->
-            <div class="medication-image-container">
-              <img [src]="getMedicationImage(alarm.name)" 
-                   [alt]="alarm.name" 
-                   class="medication-image">
-            </div>
-            
-            <!-- Información del medicamento -->
-            <div class="medication-info flex-grow-1">
-              <div class="medication-name">{{ alarm.name }}</div>
-              <div class="medication-dosage">{{ getMedicationDosage(alarm) }}</div>
-            </div>
-            
-            <!-- Controles -->
-            <div class="medication-controls d-flex align-items-center gap-2">
-              <button class="btn btn-sm btn-outline-secondary" (click)="onEdit(alarm)">
-                <mat-icon>edit</mat-icon>
-              </button>
-              
-              <mat-slide-toggle 
-                [checked]="isAlarmActive(alarm)"
-                (change)="toggleAlarm(alarm)"
-                color="primary">
-              </mat-slide-toggle>
-              
-              <button class="btn btn-sm btn-outline-danger" (click)="onDelete(alarm)">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </div>
-          </div>
+  <div class="medications-list" *ngIf="filteredAlarms.length; else emptyState">
+    <div class="medication-item" *ngFor="let alarm of filteredAlarms">
+      <div class="row align-items-center">
+        <!-- Columnas 1-3 vacías (espacio del sidebar) -->
+        
+        <!-- Imagen - Columna 4 -->
+        <div class="col-2">
+          <img [src]="getMedicationImage(alarm.name)" 
+               [alt]="alarm.name" 
+               class="medication-image"
+               (error)="onImageError($event)">
         </div>
+        
+        <!-- Nombre - Columnas 5-6 -->
+        <div class="col-3">
+          <span class="medication-name">{{ alarm.name }}</span>
+        </div>
+        
+        <!-- Dosis - Columnas 7-8 -->
+        <div class="col-3">
+          <span class="medication-dosage">{{ getMedicationDosage(alarm) }}</span>
+        </div>
+        
+        <!-- Editar - Columna 9 -->
+        <div class="col-1">
+          <button class="btn btn-sm btn-outline-secondary" (click)="onEdit(alarm)">
+            <img src="assets/images/edit.svg" alt="Editar" class="icon-btn">
+          </button>
+        </div>
+        
+        <!-- Activar - Columna 10 -->
+        <div class="col-1">
+          <mat-slide-toggle 
+            [checked]="isAlarmActive(alarm)"
+            (change)="toggleAlarm(alarm)"
+            color="primary">
+          </mat-slide-toggle>
+        </div>
+        
+        <!-- Eliminar - Columna 11 -->
+        <div class="col-1">
+          <button class="btn btn-sm btn-outline-danger" (click)="onDelete(alarm)">
+            <img src="assets/images/delete.svg" alt="Eliminar" class="icon-btn">
+          </button>
+        </div>
+        
       </div>
     </div>
   </div>
+  
 
   <ng-template #emptyState>
     <div class="row">
