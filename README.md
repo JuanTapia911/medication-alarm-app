@@ -51,7 +51,4 @@ src/
 ## 👤 Autor
 
 **Juan Tapia** - [@JuanTapia911](https://github.com/JuanTapia911)
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT.
+**Sergio Gelvez** - [@seangego](https://github.com/seangego)
